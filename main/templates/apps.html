@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Мои заявки{% endblock %}
+{% block content %}
+<div class="header">
+    <a href="{% url "createApps" %}" class="url">Оформление заявки</a>
+    <a href="{% url "logout" %}" class="url">Выйти</a>
+</div>
+<div class="container">
+    {% for app in apps %}
+        <div class="app-card">
+            <h3>{{app.course_name}}</h3>
+            <p><strong>Дата начала: </strong>{{app.start_date}}</p>
+            <p><strong>Способ оплаты: </strong>{{app.payment}}</p>
+            <p><strong>Статус: </strong>{{app.status}}</p>
+            {% if app.status == 'Новая' %}
+                <p><strong>Заявка в обработке</strong></p>
+            {% elif app.status == 'Обучение завершено' %}
+                <textarea rows='3' placeholder='Оставьте отзыв' requires></textarea>
+                <button class="btn" type='submit'>Отправить</button>
+            {% endif %}
+        </div>
+    {%empty%}
+        <p>Заявок пока нет</p>
+    {% endfor %}
+</div>
+{% endblock %}

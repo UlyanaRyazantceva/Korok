@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Авторизация{% endblock %}
+{% block content %}
+<div class="container">
+    <form method='POST' novalidate class="main-form">
+        {% csrf_token %}
+        <h2>Авторизация</h2>
+        {% for field in form %}
+            <div class="input-group">
+                <label>{{field.label}}</label>
+                {{field}}
+                <div class="m-error">{{field.errors|striptags}}</div>
+            </div>
+            {% for m in messages %}
+                <p class="m-{{m.tags}}">{{m}}</p>
+            {% endfor %}
+        {% endfor %}
+        <button class="btn" type-'submit'>Войти</button>
+        <div>
+            Ещё не зарегистрированы? <a href="{% url "register" %}">Регистрация</a>
+        </div>
+    </form>  
+</div>
+{% endblock %}

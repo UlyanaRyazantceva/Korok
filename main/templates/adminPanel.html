@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Панель администратора{% endblock %}
+{% block content %}
+<div class="header">
+    <a href="{% url "logout" %}" class="url">Выйти</a>
+</div>
+<div class="container">
+    <table class="table">
+        <thead>
+            <th>ФИО</th>
+            <th>Курс</th>
+            <th>Дата</th>
+            <th>Способ оплаты</th>
+            <th>Статус</th>
+            <th></th>
+        </thead>
+        <tbody>
+            {% for app in apps %}
+                <tr>
+                    <td>{{app.user.full_name}}</td>
+                    <td>{{app.course_name}}</td>
+                    <td>{{app.start_date}}</td>
+                    <td>{{app.payment}}</td>
+                    <td>{{app.status}}</td>
+                    <td>
+                        <form method='POST' novalidste>
+                            {% csrf_token %}
+                            <input type="hidden" name='application_id' value='{{app.id}}'>
+                            <select name="status">
+                                <option value="Новая" {% if app.status == 'Новая' %}selected{% endif %}>Новая</option>
+                                <option value="Идет обучение" {% if app.status == 'Идет обучение' %}selected{% endif %}>Идет обучение</option>
+                                <option value="Обучение завершено" {% if app.status == 'Обучение завершено' %}selected{% endif %}>Обучение завершено</option>
+                            </select>
+                            <button type='submit'>Сохранить</button>
+                        </form>
+                    </td>
+                </tr>
+            {%empty%}
+                <tr>
+                    <td colspan='7'>Заявок пока нет</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
